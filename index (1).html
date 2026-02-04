@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Library Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="dark-mode">
+    <!-- Login/Signup Section -->
+    <div id="auth-section" class="auth-container">
+        <div class="auth-box">
+            <div class="auth-header">
+                <div class="auth-logo">
+                    <i class="fas fa-book-reader"></i>
+                </div>
+                <h1>College Library</h1>
+                <p>Knowledge Management System</p>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="login-form" class="form-container active">
+                <h2>Welcome Back!</h2>
+                <form onsubmit="handleLogin(event)">
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="login-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Login</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p class="toggle-form">
+                    Don't have an account? 
+                    <a href="#" onclick="toggleForms()">Sign Up</a>
+                </p>
+            </div>
+
+            <!-- Signup Form -->
+            <div id="signup-form" class="form-container">
+                <h2>Create Account</h2>
+                <form onsubmit="handleSignup(event)">
+                    <div class="input-group">
+                        <i class="fas fa-user"></i>
+                        <input type="text" id="signup-name" placeholder="Full Name" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="signup-email" placeholder="Email Address" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-id-card"></i>
+                        <input type="text" id="signup-student-id" placeholder="Student ID" required>
+                    </div>
+                    <div class="input-group">
+                        <i class="fas fa-lock"></i>
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <span>Sign Up</span>
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </form>
+                <p class="toggle-form">
+                    Already have an account? 
+                    <a href="#" onclick="toggleForms()">Login</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Animated Background -->
+        <div class="auth-bg">
+            <div class="floating-book book-1"><i class="fas fa-book"></i></div>
+            <div class="floating-book book-2"><i class="fas fa-book-open"></i></div>
+            <div class="floating-book book-3"><i class="fas fa-graduation-cap"></i></div>
+            <div class="floating-book book-4"><i class="fas fa-book"></i></div>
+            <div class="floating-book book-5"><i class="fas fa-bookmark"></i></div>
+        </div>
+    </div>
+
+    <!-- Library Dashboard -->
+    <div id="library-section" class="library-container" style="display: none;">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <i class="fas fa-book-reader"></i>
+                    <span>Library</span>
+                </div>
+                <button class="sidebar-toggle" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" onclick="showSection('home')">
+                    <i class="fas fa-home"></i>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('books')">
+                    <i class="fas fa-book"></i>
+                    <span>All Books</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('issued')">
+                    <i class="fas fa-bookmark"></i>
+                    <span>My Books</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('add')">
+                    <i class="fas fa-plus-circle"></i>
+                    <span>Add Book</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('help')">
+                    <i class="fas fa-question-circle"></i>
+                    <span>Help</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showSection('contact')">
+                    <i class="fas fa-envelope"></i>
+                    <span>Contact</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="theme-toggle">
+                    <button onclick="toggleTheme()" class="theme-btn">
+                        <i class="fas fa-moon theme-icon-dark"></i>
+                        <i class="fas fa-sun theme-icon-light"></i>
+                        <span class="theme-text">Theme</span>
+                    </button>
+                </div>
+                <div class="user-info">
+                    <div class="user-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="user-details">
+                        <span class="user-name" id="sidebar-user-name">Student</span>
+                        <span class="user-role">Student</span>
+                    </div>
+                </div>
+                <button class="btn-logout-sidebar" onclick="handleLogout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-wrapper">
+            <!-- Top Bar -->
+            <div class="top-bar">
+                <button class="mobile-menu-btn" onclick="toggleSidebar()">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="top-bar-search">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="top-search" placeholder="Search books..." oninput="searchBooks()">
+                </div>
+                <div class="top-bar-actions">
+                    <button class="icon-btn" onclick="toggleTheme()">
+                        <i class="fas fa-moon theme-icon-dark"></i>
+                        <i class="fas fa-sun theme-icon-light"></i>
+                    </button>
+                    <div class="user-menu">
+                        <div class="user-avatar-top">
+                            <i class="fas fa-user"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Area -->
+            <div class="content-area">
+                <!-- Home Section -->
+                <section id="home-section" class="content-section active">
+                    <div class="page-header">
+                        <h1 class="page-title">Dashboard</h1>
+                        <p class="page-subtitle">Overview of library statistics</p>
+                    </div>
+
+                    <!-- Statistics Cards -->
+                    <div class="stats-grid">
+                        <div class="stat-card stat-primary">
+                            <div class="stat-icon">
+                                <i class="fas fa-book"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 class="stat-value" id="total-books">0</h3>
+                                <p class="stat-label">Total Books</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-success">
+                            <div class="stat-icon">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 class="stat-value" id="available-books">0</h3>
+                                <p class="stat-label">Available Books</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-warning">
+                            <div class="stat-icon">
+                                <i class="fas fa-hand-holding"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 class="stat-value" id="issued-books-count">0</h3>
+                                <p class="stat-label">Books Issued</p>
+                            </div>
+                        </div>
+                        <div class="stat-card stat-info">
+                            <div class="stat-icon">
+                                <i class="fas fa-bookmark"></i>
+                            </div>
+                            <div class="stat-details">
+                                <h3 class="stat-value" id="my-issued-count">0</h3>
+                                <p class="stat-label">My Issued Books</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Books Table -->
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h2>Book Statistics</h2>
+                            <div class="table-actions">
+                                <button class="btn-secondary" onclick="exportTableData()">
+                                    <i class="fas fa-download"></i> Export
+                                </button>
+                            </div>
+                        </div>
+                        <div class="table-wrapper">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Book Title</th>
+                                        <th>Author</th>
+                                        <th>Category</th>
+                                        <th>ISBN</th>
+                                        <th>Status</th>
+                                        <th>Issue Date</th>
+                                        <th>Issued To</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="table-body">
+                                    <!-- Data populated by JS -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- All Books Section -->
+                <section id="books-section" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">All Books</h1>
+                        <p class="page-subtitle">Browse and manage library collection</p>
+                    </div>
+
+                    <div class="filter-section">
+                        <div class="filter-buttons">
+                            <button class="filter-btn active" onclick="filterBooks('all')">All</button>
+                            <button class="filter-btn" onclick="filterBooks('AI/ML')">AI/ML</button>
+                            <button class="filter-btn" onclick="filterBooks('Python')">Python</button>
+                            <button class="filter-btn" onclick="filterBooks('Web Dev')">Web Dev</button>
+                            <button class="filter-btn" onclick="filterBooks('Java')">Java</button>
+                            <button class="filter-btn" onclick="filterBooks('C++')">C++</button>
+                            <button class="filter-btn" onclick="filterBooks('JavaScript')">JavaScript</button>
+                            <button class="filter-btn" onclick="filterBooks('Data Science')">Data Science</button>
+                            <button class="filter-btn" onclick="filterBooks('Databases')">Databases</button>
+                        </div>
+                    </div>
+
+                    <div id="books-grid" class="books-grid"></div>
+                </section>
+
+                <!-- My Issued Books Section -->
+                <section id="issued-section" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">My Issued Books</h1>
+                        <p class="page-subtitle">Books currently borrowed by you</p>
+                    </div>
+                    <div id="issued-books" class="issued-list"></div>
+                </section>
+
+                <!-- Add Book Section -->
+                <section id="add-section" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Add New Book</h1>
+                        <p class="page-subtitle">Add a new book to the library collection</p>
+                    </div>
+                    <div class="add-book-form">
+                        <form onsubmit="handleAddBook(event)">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Book Title</label>
+                                    <input type="text" id="book-title" placeholder="Enter book title" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Author</label>
+                                    <input type="text" id="book-author" placeholder="Enter author name" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label>Category</label>
+                                    <select id="book-category" required>
+                                        <option value="">Select category</option>
+                                        <option value="AI/ML">AI/ML</option>
+                                        <option value="Python">Python</option>
+                                        <option value="Web Dev">Web Dev</option>
+                                        <option value="Java">Java</option>
+                                        <option value="C++">C++</option>
+                                        <option value="JavaScript">JavaScript</option>
+                                        <option value="Data Science">Data Science</option>
+                                        <option value="Databases">Databases</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>ISBN</label>
+                                    <input type="text" id="book-isbn" placeholder="Enter ISBN" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Description</label>
+                                <textarea id="book-description" rows="4" placeholder="Enter book description" required></textarea>
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-plus"></i> Add Book
+                            </button>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- Help Section -->
+                <section id="help-section" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Help Center</h1>
+                        <p class="page-subtitle">Get answers to common questions</p>
+                    </div>
+                    <div class="help-grid">
+                        <div class="help-card">
+                            <i class="fas fa-book-reader"></i>
+                            <h3>How to Issue a Book</h3>
+                            <p>Navigate to "All Books", find your desired book, and click the "Issue" button. The book will be added to your "My Books" section.</p>
+                        </div>
+                        <div class="help-card">
+                            <i class="fas fa-undo"></i>
+                            <h3>How to Return a Book</h3>
+                            <p>Go to "My Books" section, find the book you want to return, and click the "Return" button. The book will be available for others.</p>
+                        </div>
+                        <div class="help-card">
+                            <i class="fas fa-search"></i>
+                            <h3>Search for Books</h3>
+                            <p>Use the search bar at the top to find books by title, author, category, or ISBN. Results update in real-time.</p>
+                        </div>
+                        <div class="help-card">
+                            <i class="fas fa-filter"></i>
+                            <h3>Filter by Category</h3>
+                            <p>Click on category buttons in the "All Books" section to filter books by specific categories like AI/ML, Python, Web Dev, etc.</p>
+                        </div>
+                        <div class="help-card">
+                            <i class="fas fa-plus"></i>
+                            <h3>Add New Books</h3>
+                            <p>Use the "Add Book" section to contribute new books to the library. Fill in all required details and submit.</p>
+                        </div>
+                        <div class="help-card">
+                            <i class="fas fa-moon"></i>
+                            <h3>Dark/Light Mode</h3>
+                            <p>Toggle between dark and light themes using the theme button in the sidebar or top bar for comfortable reading.</p>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Contact Section -->
+                <section id="contact-section" class="content-section">
+                    <div class="page-header">
+                        <h1 class="page-title">Contact Us</h1>
+                        <p class="page-subtitle">Get in touch with the library administration</p>
+                    </div>
+                    <div class="contact-container">
+                        <div class="contact-info">
+                            <div class="contact-card">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <h3>Library Address</h3>
+                                <p>College Campus, Main Building<br>Floor 2, Room 201<br>City, State - 123456</p>
+                            </div>
+                            <div class="contact-card">
+                                <i class="fas fa-phone"></i>
+                                <h3>Phone</h3>
+                                <p>+91 1234567890<br>+91 0987654321</p>
+                            </div>
+                            <div class="contact-card">
+                                <i class="fas fa-envelope"></i>
+                                <h3>Email</h3>
+                                <p>library@college.edu<br>support@college.edu</p>
+                            </div>
+                            <div class="contact-card">
+                                <i class="fas fa-clock"></i>
+                                <h3>Working Hours</h3>
+                                <p>Monday - Friday: 9:00 AM - 6:00 PM<br>Saturday: 9:00 AM - 2:00 PM<br>Sunday: Closed</p>
+                            </div>
+                        </div>
+                        <div class="contact-form">
+                            <h3>Send us a Message</h3>
+                            <form onsubmit="handleContactSubmit(event)">
+                                <div class="form-group">
+                                    <label>Your Name</label>
+                                    <input type="text" placeholder="Enter your name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Email</label>
+                                    <input type="email" placeholder="Enter your email" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Subject</label>
+                                    <input type="text" placeholder="Enter subject" required>
+                                </div>
+                                <div class="form-group">
+                                    <label>Message</label>
+                                    <textarea rows="5" placeholder="Enter your message" required></textarea>
+                                </div>
+                                <button type="submit" class="btn-primary">
+                                    <i class="fas fa-paper-plane"></i> Send Message
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <script src="books_data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
